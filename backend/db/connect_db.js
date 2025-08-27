@@ -1,4 +1,5 @@
 import mongoose from "mongoose";
+import { User } from "../models/User.js";
 
 export const connectDB = async () => {
   try {
@@ -9,4 +10,8 @@ export const connectDB = async () => {
     console.log(error);
     process.exit(1);
   }
+};
+
+export const clearDB = async () => {
+  await User.deleteMany({});
 };

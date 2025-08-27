@@ -17,6 +17,7 @@ const userSchema = new mongoose.Schema(
     },
     lastLogin: {
       type: Date,
+      default: Date.now,
     },
     isVerified: {
       type: Boolean,
@@ -30,4 +31,4 @@ const userSchema = new mongoose.Schema(
   { timestamps: true }
 );
 
-const User = mongoose.model("User", userSchema);
+export const User = mongoose.model("User", userSchema);
